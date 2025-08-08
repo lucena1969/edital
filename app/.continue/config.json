@@ -1,0 +1,83 @@
+{
+  "models": [
+    {
+      "title": "GPT-4o (Chat)",
+      "model": "gpt-4o",
+      "provider": "OpenAI",
+      "apiKey": "env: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",
+      "contextLength": 128000
+    },
+    {
+      "title": "GPT-4o-mini (Rápido)",
+      "model": "gpt-4o-mini",
+      "provider": "openai",
+      "apiKey": "env:OPENAI_API_KEY",
+      "contextLength": 128000
+    }
+  ],
+  "slashCommands": [
+    {
+      "name": "/refatorar",
+      "description": "Refatora o código selecionado mantendo comportamento e compatibilidade.",
+      "prompt": "Você é um engenheiro sênior. Refatore o código a seguir mantendo compatibilidade com PHP 8.2 e PSR-12. Simplifique, reduza acoplamento, melhore nomes, trate erros, e adicione comentários sucintos onde necessário. Se alterar assinatura pública, explique o motivo e proponha migração segura. Mostre apenas o patch final em formato unified diff.",
+      "mode": "insert"
+    },
+    {
+      "name": "/testes",
+      "description": "Gera testes unitários para o código selecionado.",
+      "prompt": "Gere testes com PHPUnit para o código a seguir. Cubra casos felizes e de erro, isolando dependências com dublês (mocks/stubs). Inclua instruções de execução (composer) e nomeie as classes de teste seguindo convenções. Se funções tocam banco, proponha camadas de abstração para facilitar mocking.",
+      "mode": "insert"
+    },
+    {
+      "name": "/doc",
+      "description": "Documenta arquivo/classe/módulo.",
+      "prompt": "Crie documentação técnica concisa para o arquivo/classe a seguir: finalidade, entradas/saídas, dependências, fluxos principais e pitfalls. Gere também docblocks (PHPDoc) e um README curto para o módulo, com exemplos mínimos de uso.",
+      "mode": "insert"
+    },
+    {
+      "name": "/commit",
+      "description": "Sugere mensagem de commit baseada no diff do repositório.",
+      "prompt": "Com base no diff atual, gere uma mensagem de commit no padrão Conventional Commits. Inclua um corpo explicando motivação, abordagem, e riscos de regressão. Se houver mudanças de schema ou contratos, adicione BREAKING CHANGE.",
+      "mode": "chat"
+    },
+    {
+      "name": "/diffreview",
+      "description": "Revisão de código a partir do diff (qualidade, segurança e regressões).",
+      "prompt": "Revise este diff com foco em: (1) regressões e compatibilidade, (2) desempenho, (3) segurança (SQL injection, XSS, CSRF, secrets), (4) manutenibilidade. Liste achados por severidade (Alta/Média/Baixa) e sugira patches específicos em unified diff.",
+      "mode": "chat"
+    },
+    {
+      "name": "/seguranca",
+      "description": "Checagem de segurança e configuração .env/.gitignore.",
+      "prompt": "Faça uma checagem de segurança no trecho/projeto fornecido. Aponte riscos comuns em apps PHP/Bootstrap/MySQL (SQL injection, XSS, CSRF, file upload, exposição de erros). Proponha correções, regras de sanitização/validação, e exemplos de prepared statements (PDO). Sugira .gitignore e layout de variáveis em .env.",
+      "mode": "insert"
+    },
+    {
+      "name": "/sql2orm",
+      "description": "Converte SQL cru em DAO/ORM e prepared statements.",
+      "prompt": "Converta as queries SQL abaixo para uma camada de acesso a dados com PDO (prepared statements) e métodos claros (Repository/DAO). Inclua transações quando necessário, tratamento de exceções, e exemplos de uso. Mantenha compatibilidade com MySQL 8.",
+      "mode": "insert"
+    },
+    {
+      "name": "/rotas",
+      "description": "Mapa de rotas/endpoints a partir dos controllers.",
+      "prompt": "Leia os controllers/listeners/rotas fornecidos e gere um mapa de endpoints (método, caminho, middlewares, fonte de dados). Identifique duplicações, nomes inconsistentes e faltas de auth. Sugira padronização RESTful e melhorias.",
+      "mode": "chat"
+    },
+    {
+      "name": "/planejamento-kpi",
+      "description": "Gera KPIs e consultas para módulo de Planejamento (Lei 14.133/2021).",
+      "prompt": "Com base no schema fornecido (tabelas PCA, contratos, status), gere KPIs e consultas SQL para: total por status_contratacao, em atraso, por área requisitante, e valores acumulados. Retorne scripts SQL prontos e um esboço de endpoint/controller para expor esses dados.",
+      "mode": "insert"
+    },
+    {
+      "name": "/ux-copy",
+      "description": "Melhora microcopy e textos de UI.",
+      "prompt": "Reescreva os textos de UI apresentados para um tom direto, claro e consistente. Foque em estados de erro, vazios, confirmações e tooltips. Entregue como pares 'antes→depois' e guidelines curtos.",
+      "mode": "insert"
+    }
+  ],
+  "allowCodebase": true,
+  "docs": [],
+  "exclude": ["vendor/**", "node_modules/**", "storage/**", "public/build/**", "dist/**"]
+}
